@@ -1,4 +1,4 @@
-ر
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
@@ -346,6 +346,209 @@
         }
 
 
+        /* =================================
+           دکمه موسیقی - کدهای اضافه شده
+        ================================= */
+
+        .music-btn {
+
+            position: fixed;
+
+            bottom: 30px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 12px;
+
+            padding: 16px 30px;
+
+            font-family: Tahoma, sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+
+            color: #fff5d5;
+
+            background: linear-gradient(
+                135deg,
+                rgba(255,215,120,0.22),
+                rgba(255,255,255,0.07),
+                rgba(180,120,20,0.18)
+            );
+
+            backdrop-filter: blur(25px) saturate(160%);
+            -webkit-backdrop-filter: blur(25px) saturate(160%);
+
+            border: 1px solid rgba(255,220,150,0.4);
+
+            border-radius: 50px;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.3),
+                0 0 20px rgba(255,190,50,0.12),
+                inset 0 1px 2px rgba(255,255,255,0.3);
+
+            cursor: pointer;
+
+            overflow: hidden;
+
+            z-index: 10;
+
+            animation:
+                musicAppear 1s ease 1.5s both,
+                musicFloat 4s ease-in-out 2.5s infinite;
+
+            transition:
+                background 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+
+        }
+
+
+        /* انعکاس نور دکمه */
+
+        .music-btn::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -100%;
+            left: -120%;
+
+            width: 60%;
+            height: 300%;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,0.3),
+                transparent
+            );
+
+            transform: rotate(25deg);
+
+            animation: musicShine 4s ease-in-out infinite;
+
+            pointer-events: none;
+
+        }
+
+
+        /* آیکون موسیقی */
+
+        .music-icon {
+
+            font-size: 20px;
+
+            animation: musicIcon 2s ease-in-out infinite;
+
+        }
+
+
+        /* افکت هاور */
+
+        .music-btn:hover {
+
+            background: rgba(255,210,120,0.2);
+
+            border-color: rgba(255,230,180,0.7);
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.35),
+                0 0 30px rgba(255,190,50,0.25);
+
+        }
+
+
+        /* افکت کلیک */
+
+        .music-btn:active {
+
+            scale: 0.94;
+
+        }
+
+
+        /* انیمیشن ورود دکمه */
+
+        @keyframes musicAppear {
+
+            from {
+                opacity: 0;
+                margin-bottom: -20px;
+            }
+
+            to {
+                opacity: 1;
+                margin-bottom: 0;
+            }
+
+        }
+
+
+        /* شناور شدن دکمه */
+
+        @keyframes musicFloat {
+
+            0%, 100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -8px;
+            }
+
+        }
+
+
+        /* حرکت نور دکمه */
+
+        @keyframes musicShine {
+
+            0%, 65% {
+                left: -120%;
+            }
+
+            100% {
+                left: 160%;
+            }
+
+        }
+
+
+        /* انیمیشن آیکون */
+
+        @keyframes musicIcon {
+
+            0%, 100% {
+                transform: rotate(-10deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(10deg) scale(1.15);
+            }
+
+        }
+
+
+        /* محو شدن دکمه بعد از کلیک */
+
+        .music-btn.hide {
+
+            opacity: 0;
+            pointer-events: none;
+
+            transition: opacity 0.7s ease;
+
+        }
+
+
         /* تنظیمات موبایل */
 
         @media (max-width: 480px) {
@@ -361,6 +564,11 @@
 
             .card p {
                 font-size: 14px;
+            }
+
+            .music-btn {
+                font-size: 13px;
+                padding: 14px 24px;
             }
 
         }
@@ -399,6 +607,73 @@
 
     </div>
 
+
+    <!-- ==================================
+         بخش موسیقی
+    ================================== -->
+
+    <audio id="myMusic" loop>
+
+        <!--
+        🎵 محل قرار دادن آهنگ:
+
+        فایل MP3 خودت را در کنار index.html قرار بده.
+        سپس اسم فایل را در خط پایین بنویس.
+
+        مثال:
+        اگر اسم آهنگ piano.mp3 است،
+        بنویس src="piano.mp3"
+        -->
+
+        <source src="اهنگ/_- Piano 3 (320).mp3" type="audio/mpeg">
+
+    </audio>
+
+
+    <!-- دکمه شیشه ای پخش موسیقی -->
+
+    <button class="music-btn" id="musicButton" onclick="startMusic()">
+
+        <span class="music-icon">🎵</span>
+
+        شروع لحظه‌های زیبا
+
+    </button>
+
+
+    <!-- کد اجرای موسیقی -->
+
+    <script>
+
+        function startMusic() {
+
+            const music = document.getElementById("myMusic");
+
+            const button = document.getElementById("musicButton");
+
+            music.volume = 0.3;
+
+            music.play().then(() => {
+
+                button.classList.add("hide");
+
+                setTimeout(() => {
+
+                    button.style.display = "none";
+
+                }, 700);
+
+            }).catch(error => {
+
+                alert("پخش موسیقی انجام نشد. فایل آهنگ را بررسی کن.");
+
+            });
+
+        }
+
+    </script>
+
 </body>
 
 </html>
+
